@@ -1,0 +1,91 @@
+/* Configuração global do fundo (Fundo Preto) */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* O Quadrado em formato retangular */
+.card-container {
+    position: relative;
+    width: 500px; /* Largura inicial estável */
+    height: 380px; /* Altura controlada para destacar o corpo saindo para cima */
+    background: linear-gradient(45deg, #d41e31, #491f8f);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-end; /* IMPORTANTÍSSIMO: Alinha a base da imagem no fundo do quadrado */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    transition: width 0.5s ease-in-out;
+}
+
+/* Estilização da Imagem da Capitã Marvel */
+.marvel-img {
+    /* Deixamos ela bem maior que o quadrado (145% da altura) para vazar bastante */
+    height: 145%; 
+    width: auto;
+    object-fit: contain;
+    
+    position: absolute;
+    bottom: 0; /* Cola os pés/pernas na base interna do quadrado, impedindo de vazar para baixo */
+    
+    /* Centralização inicial perfeita usando APENAS left e transform */
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    /* Transição linear e suave para eliminar o bug do balanço */
+    transition: transform 0.5s ease-in-out, left 0.5s ease-in-out, filter 0.5s ease-in-out;
+    z-index: 2;
+}
+
+/* Bloco de informações (Esquerda e invisível por padrão) */
+.info-box {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-20px); /* Centraliza o texto verticalmente */
+    width: 45%;
+    color: #ffffff;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    z-index: 1;
+}
+
+/* Estilização interna do texto */
+.info-box h2 {
+    margin-top: 0;
+    color: #f0a500;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+}
+
+.info-box p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+/* --- EFEITOS AO PASSAR O MOUSE (HOVER) --- */
+
+/* 1. O quadrado expande */
+.card-container:hover {
+    width: 780px;
+}
+
+/* 2. Move a imagem direto para a direita, sem bugs e mantendo a proporção */
+.card-container:hover .marvel-img {
+    /* Mantemos o 'left: 50%', mas mudamos o 'transform' para empurrá-la direto para a direita */
+    transform: translateX(35%); 
+    filter: drop-shadow(0 -5px 15px rgba(240, 165, 0, 0.7)); /* Brilho focado mais na parte de cima */
+}
+
+/* 3. Faz o texto aparecer na esquerda */
+.card-container:hover .info-box {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0); /* Mantém centralizado verticalmente e remove o recuo */
+}
